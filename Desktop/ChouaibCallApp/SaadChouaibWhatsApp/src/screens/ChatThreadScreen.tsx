@@ -64,7 +64,8 @@ export function ChatThreadScreen({ route, navigation }: any) {
         const unsubscribeTyping = onValue(typingRef, (snapshot) => {
             if (snapshot.exists()) {
                 const typingData = snapshot.val();
-                const isTyping = typingData.isTyping && (Date.now() - typingData.timestamp < 3000);
+                // Ensure isTyping is always a boolean
+                const isTyping = (typingData.isTyping === true || typingData.isTyping === "true") && (Date.now() - typingData.timestamp < 3000);
                 setIsContactTyping(isTyping);
             } else {
                 setIsContactTyping(false);

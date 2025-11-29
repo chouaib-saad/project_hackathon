@@ -1,7 +1,6 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
+import { getAuth } from 'firebase/auth';
 import { getDatabase, Database } from 'firebase/database';
-// import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 
 // Firebase configuration
 const firebaseConfig = {
@@ -18,10 +17,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Auth
-// Note: Persistence warning is expected until we resolve getReactNativePersistence import
-export const auth: Auth = getAuth(app);
-
+export const auth = getAuth(app);
 export const database: Database = getDatabase(app);
 
 // Database path constants

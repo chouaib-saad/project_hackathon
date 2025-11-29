@@ -18,13 +18,13 @@ export function SplashScreen() {
             Animated.timing(fadeAnim, {
                 toValue: 1,
                 duration: 500,
-                useNativeDriver: true,
+                useNativeDriver: false,
             }),
             Animated.spring(scaleAnim, {
                 toValue: 1,
                 tension: 50,
                 friction: 7,
-                useNativeDriver: true,
+                useNativeDriver: false,
             }),
         ]).start();
     }, []);
